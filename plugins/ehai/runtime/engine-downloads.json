@@ -1,14 +1,52 @@
 {
   "schema": 1,
+  "deltas": {
+    "darwin-arm64": [
+      {
+        "from": "462faf74583f9158a147641f992d44be6b153a819b19765005d59531d556d9f3",
+        "file": "cloudeh-darwin-arm64-003c8bd3d993.from-462faf74583f.tar.xz",
+        "sha256": "be05628343bb876dc3327cd2750d5406dbd9730b288deaea5bd9483bdcf1dabf",
+        "bytes": 123595020,
+        "format": "tar.xz",
+        "urls": [
+          "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/engine/003c8bd3d99365e16af610daf15357ea283551b1/ehai-engine/cloudeh-darwin-arm64-003c8bd3d993.from-462faf74583f.tar.xz"
+        ]
+      }
+    ],
+    "darwin-x64": [
+      {
+        "from": "f74c80936f3a7fdb333fe0cd4b891892299cb231361d59970e8348d8899a422c",
+        "file": "cloudeh-darwin-x64-003c8bd3d993.from-f74c80936f3a.tar.xz",
+        "sha256": "e0dca05ef2c776c441b28429eed920ac4b3e7b54ccf90cdc687eba74578b8ee5",
+        "bytes": 135619016,
+        "format": "tar.xz",
+        "urls": [
+          "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/engine/003c8bd3d99365e16af610daf15357ea283551b1/ehai-engine/cloudeh-darwin-x64-003c8bd3d993.from-f74c80936f3a.tar.xz"
+        ]
+      }
+    ],
+    "win32-x64": [
+      {
+        "from": "44180c4467b8f32f50c824e80383d3f2b863543c9a718a99988b5e43a9b1da0d",
+        "file": "cloudeh-win32-x64-003c8bd3d993.from-44180c4467b8.tar.zst",
+        "sha256": "51379d44d269f50e01425b2d0446118e5913a842cc4651e2c599b7febef65f62",
+        "bytes": 162776087,
+        "format": "tar.zst",
+        "urls": [
+          "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/engine/003c8bd3d99365e16af610daf15357ea283551b1/ehai-engine/cloudeh-win32-x64-003c8bd3d993.from-44180c4467b8.tar.zst"
+        ]
+      }
+    ]
+  },
   "archives": {
     "win32-x64": [
       {
-        "file": "cloudeh-win32-x64-ce35f74adf08.tar.zst",
-        "sha256": "780d47afa98292b3717c5c5a7a9b5bd1c1a451d48b2f359f4743dfa45f5c194c",
-        "bytes": 445187460,
+        "file": "cloudeh-win32-x64-003c8bd3d993.tar.zst",
+        "sha256": "c3af875af40f41888c0344824a2aad97c2eb578d52d5c79f4b1a3e9fafe5f244",
+        "bytes": 433697042,
         "format": "tar.zst",
         "urls": [
-          "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/engine/ce35f74adf0875c4ecbf967986a172347d1a5ba6/ehai-engine/cloudeh-win32-x64-ce35f74adf08.tar.zst"
+          "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/engine/003c8bd3d99365e16af610daf15357ea283551b1/ehai-engine/cloudeh-win32-x64-003c8bd3d993.tar.zst"
         ]
       }
     ]

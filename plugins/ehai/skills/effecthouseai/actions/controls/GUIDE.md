@@ -1,6 +1,6 @@
 ---
 name: controls
-description: Give an effect AI CONTROLS — the few knobs a creator tunes in the preview card's Adjustments drawer (a speed slider, a colour, an on/off toggle, a choice) — or check, change and remove them. "add a speed slider", "let me tweak the colour", "what controls does it have", "the drawer shows a stale control". effect_controls inspect, then set; get and clear.
+description: Give an effect AI CONTROLS — the few knobs a creator tunes in the preview card's default Adjustments drawer (a speed slider, a colour, an on/off toggle, a choice) — only when the user asks for the drawer by name, never in place of the effect's own page; or check, change and remove them. "use the drawer", "what controls does it have", "the drawer shows a stale control". effect_controls inspect, then set; get and clear.
 ---
 # controls — the knobs in the card's Adjustments drawer
 
@@ -109,10 +109,11 @@ without it, the value at publish time).
   `property_missing`, `project_mismatch`. A stale control is never guessed:
   publish it again with a fresh binding, or clear it.
 - A row with `derived: true` is not published: the project has no
-  `controls.json` yet, so the drawer shows the Manager script's own constrained
+  `controls.json` yet, so the drawer shows the effect scripts' own constrained
   knobs (`@slider`/`@spinBox` numbers, numeric `@dropDown`, booleans, colours —
-  never a string) by itself. Adopt one with `set`, using its `target` as the
-  `binding`; the first `set` replaces every derived row with what you publish.
+  never a string; up to 16, the UI kit's button scripts left out) by itself.
+  Adopt one with `set`, using its `target` as the `binding`; the first `set`
+  replaces every derived row with what you publish, and a manifest keeps at most 8.
 - `effect_controls {action: "clear", ids: ["speed"]}` — remove some; without
   `ids`, remove all. A clear-all leaves an empty `controls.json` behind, so the
   drawer shows no controls until you publish again — only a project that never

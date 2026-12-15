@@ -12,8 +12,13 @@ What EffectHouse AI sends, to whom, and how to turn the optional parts off.
   performance test. Covers, avatars, sound previews and a selected sound's
   audio and lyrics load from TikTok's CDN. Model search sends its search words
   to `api.sketchfab.com`; importing a model also needs your own Sketchfab token.
+  Sound-effect search, when it is turned on (it is off by default), sends
+  its search words to `api.openverse.org`, and a chosen recording is downloaded
+  from `cdn.freesound.org`; neither receives anything about you or your project.
+  Where each downloaded recording came from is kept in your project
+  (`.ehai/sound-sources.json`).
 - Submitting an effect uploads, as Effect House desktop does, the effect and
-  its project, with an AI record: the plans the agent validated, how many
+  its project (and its demo video, when you add one), with an AI record: the plans the agent validated, how many
   prompts there were and their lengths (not their text), the editing steps the
   agent ran, and how many turns there were. Apart from a phone preview or a
   performance test you ask for, and a picture the agent passes to a generation,

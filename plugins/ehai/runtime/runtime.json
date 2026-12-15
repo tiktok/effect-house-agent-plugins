@@ -5,45 +5,45 @@
       "kind": "runtime",
       "platform": "darwin",
       "arch": "arm64",
-      "version": "1.0.8",
-      "file": "ehai-1.0.8-darwin-arm64.tar.xz",
-      "sha256": "f89d5724c0569cd916fb790028a95f92be404f97998a7d0cdc45b36991f21363",
-      "bytes": 45449908,
+      "version": "1.1.0",
+      "file": "ehai-1.1.0-darwin-arm64.tar.xz",
+      "sha256": "32ac4363ccc0b6fd16bd66739e7d34a8a7c8f9da9f980a815a240952b931bca5",
+      "bytes": 42329916,
       "format": "tar.xz",
-      "files": 4608,
-      "unpackedBytes": 198376954,
+      "files": 4735,
+      "unpackedBytes": 207444409,
       "urls": [
-        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.0.8/ehai-1.0.8-darwin-arm64.tar.xz"
+        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.1.0/ehai-1.1.0-darwin-arm64.tar.xz"
       ]
     },
     "darwin-x64": {
       "kind": "runtime",
       "platform": "darwin",
       "arch": "x64",
-      "version": "1.0.8",
-      "file": "ehai-1.0.8-darwin-x64.tar.xz",
-      "sha256": "b6b2911724ba6b8e03071c48f627f2e009c1be54a8ca8ad6049a4e04face525c",
-      "bytes": 49189168,
+      "version": "1.1.0",
+      "file": "ehai-1.1.0-darwin-x64.tar.xz",
+      "sha256": "c9e80d4e1e97e563ba56c4c6a9426dbaa4fb66a9b6467c023f09070a917630a9",
+      "bytes": 46079964,
       "format": "tar.xz",
-      "files": 4608,
-      "unpackedBytes": 204622284,
+      "files": 4735,
+      "unpackedBytes": 213689739,
       "urls": [
-        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.0.8/ehai-1.0.8-darwin-x64.tar.xz"
+        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.1.0/ehai-1.1.0-darwin-x64.tar.xz"
       ]
     },
     "win32-x64": {
       "kind": "runtime",
       "platform": "win32",
       "arch": "x64",
-      "version": "1.0.8",
-      "file": "ehai-1.0.8-win32-x64.tgz",
-      "sha256": "1dae4dcc89d7fc70052ab999f12a20693d9ca70d6a96ad1850081d792a3fd960",
-      "bytes": 65184877,
+      "version": "1.1.0",
+      "file": "ehai-1.1.0-win32-x64.tgz",
+      "sha256": "54ea608c93c0875eb681bfec1a2e5778c751a770501654a4105e46131f883f60",
+      "bytes": 63399348,
       "format": "tgz",
-      "files": 4611,
-      "unpackedBytes": 169035637,
+      "files": 4741,
+      "unpackedBytes": 178104625,
       "urls": [
-        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.0.8/ehai-1.0.8-win32-x64.tgz"
+        "https://sf16-va.tiktokcdn.com/obj/eden-va2/olaa_ajlmml_zlp/ljhwZthlaukjlkulzlp/ehai/runtime/1.1.0/ehai-1.1.0-win32-x64.tgz"
       ]
     }
   }

@@ -167,8 +167,12 @@ Effect House AIGC and the reference frame.
 
 
 
-When painting fails: `AIGC is busy` → the same prompt again; a moderation
-refusal → plainer words for the subject; still failing, or not signed in to
+When painting fails, the result's `code` says what to do: `aigc_busy` → the
+same prompt again; `aigc_refused` → plainer words for the subject;
+`aigc_failed` (status 4 with another text, often "Server is currently
+unavailable") → it is either a short outage or a refusal of this prompt, so try
+the same prompt once more, and if it fails again while other prompts paint,
+reword the subject. Still failing, or not signed in to
 image generation → fall back to `{}` (the preview's frame) so a submission is
 not left without an icon, and say that the icon is a screenshot.
 

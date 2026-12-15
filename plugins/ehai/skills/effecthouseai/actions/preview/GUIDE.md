@@ -44,6 +44,27 @@ playing it by hand. A stuck engine (`engine_stop` keeps it with
 `unconfirmed_work`) restarts through the `discardUnconfirmed` receipt that
 answer names, once the user agrees, never through the page's buttons.
 
+## The footage the user's page plays
+
+`preview_set_clip {}` lists every clip (`clips`) and the ones on this machine
+(`available`). `eh.preview.listVideos` names Effect House's whole catalogue, and
+`eh.preview.setVideo` refuses a clip that is not installed ("No installed preview
+video matches"): give it the `videoName` of a `clips` row whose `available` is
+true (the row's `clip` id is not a video name), or set the footage with
+`preview_set_clip {clip}`. Neither takes a clip that is not on this machine; the
+user gets one by picking it in the page's footage menu, which downloads it.
+
+The page keeps, for the project, the footage chosen with `preview_set_clip` or in
+its own menu. What you switch through `eh.preview.setVideo` or the simulated room
+(`eh.preview.device`) is not kept: the page then opens on a face clip, and an
+effect placed on the floor, held in a hand or worn on the body shows nothing. A
+page that is open follows each such switch. So after the last check of every round,
+before you give the link or end the turn, leave the page on footage that shows the effect:
+`preview_set_clip {clip: "ground"}` for one placed in the world, `"hand"` or
+`"dancing"` for one that follows a hand or the body. Say what the page shows, and
+that walking around a world effect is something only the phone preview lets the
+user do themselves.
+
 ## On a real phone, through TikTok
 
 > **Signed out?** Every tool answers `not signed in` (or `session EXPIRED`) until
@@ -84,3 +105,9 @@ or changing the package will get past a refusal.
 
 This is the real TikTok on-device path. For the studio's own live render, that is
 `preview_screenshot` instead.
+
+## Sound
+
+`eh.preview.record` clips carry the effect's own sound as it plays, but not a bound
+TikTok song. To plan, find and check an effect's sounds, and for a demo clip with
+the song, read the sound guide (`../sound/GUIDE.md`).

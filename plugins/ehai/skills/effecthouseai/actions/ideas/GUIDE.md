@@ -67,10 +67,9 @@ account's entries: `myEntries` (name and review status) and `myEntryCount`.
 - **Entering.** Joining happens in Effect House, and no tool can see it. Give
   the challenge's `url` to join; only after the user says they joined, enter
   by publishing with its `challengeId` (the publish guide). An entry this
-  account already has there counts as joined. Pick an open one.
-  A live effect enters with its next version (`effectToUpdate` and
-  `challengeId` together). Effect House decides at the submission; quote its
-  refusal word for word.
+  account already has there counts as joined. Pick an open one. A live effect
+  enters with its next version (`effectToUpdate` and `challengeId` together).
+  Effect House decides at the submission; quote its refusal word for word.
 - "Did my effect get in?" → that challenge's `myEntries` and their status.
   `entriesError` means the entries could not be read: say so, never "none".
 - Prizes and payouts are paid by Effect House; nothing here claims them.
@@ -78,7 +77,8 @@ account's entries: `myEntries` (name and review status) and `myEntryCount`.
 ## Sounds — songs to listen to, and the effect's default sound
 
 The default sound is part of the project, so choose it BEFORE the publish dry
-run, and run the dry run again after changing it. A request for songs alone
+run, and run the dry run again after changing it. While you make an effect,
+bind its song last (the main skill says why). A request for songs alone
 ("find me some Christmas songs") is steps 1 to 3, without choosing one.
 
 1. `sounds_search {query?, source?, withLyrics?, limit?}` — the tabs of Effect
@@ -88,11 +88,11 @@ run, and run the dry run again after changing it. A request for songs alone
    `favorite`. `withLyrics: true` keeps songs with usable lyrics — what a
    lyrics effect needs. Little found? Search again in English.
 2. Offer three to eight that fit, with author and length.
-3. Chat cannot play audio: `sounds_show {title, sounds: [{id, note}]}` puts
-   your picks, in order, on the Sounds page, a card each that plays its song
-   (`note`: why it fits; it and `title` in the user's language). Open its
-   `pageUrl` as its `note` says. There the user moves a song's start (0 is
-   the clip's chorus) and presses Use: this project's default sound.
+3. Chat cannot play audio: `sounds_show {title, sounds: [{id, note}]}` puts your
+   picks, in order, in this project's own picker, under a tab of your `title`,
+   each row playing its song (`note`: why it fits; both in the user's language).
+   Open its `pageUrl` as its `note` says — the project's page, not a page of its
+   own. The user moves a song's start (0 = the chorus) and presses Use: default.
 4. When the user names one in chat instead, select it in the `eh` server's
    `run` tool: `eh.sounds.select(id, {startTime, requireLyrics: false})` —
    `startTime` in seconds within the clip (up to `durationSec`), e.g. where

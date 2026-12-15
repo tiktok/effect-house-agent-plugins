@@ -46,7 +46,10 @@ user's language in `reasons` (`reasons.hint`, `reasons.category`, and so on):
   Otherwise pass it as `suggestedChallengeId`: it stays unselected, so recommending
   costs the user nothing, and the card offers its join link and "I've joined".
   `reasons.challengeId` says why it fits; the card already says about joining.
-  When none fits, leave both out and say so in `reasons.challengeId`.
+  When none fits, leave both out and say so in `reasons.challengeId`. A
+  challenge's open sub-challenges are its `subtasks`, each with its own `id`:
+  when the effect fits one, recommend that id the same way, because an entry
+  under the challenge's own id goes to none of its sub-challenges.
 
 Then say in one line that these are your suggestions and can be changed on
 the card (or in the chat). Without a card, nobody sees `reasons` and the dry
@@ -168,7 +171,9 @@ ask for the rest:
 it BEFORE the dry run with `sounds_search`, then
 `eh.sounds.select(id, {startTime, requireLyrics: false})` in the `eh` server's
 `run` tool, or in the Studio's Publish window → Default sound. The ideas guide
-has the details; re-run the dry run after choosing it.
+has the details; re-run the dry run after choosing it. A song the user asked for
+while you made the effect is bound by now (`soundID` in `effect.ehproj`); if it
+is not, bind the one they chose, or ask which, before the dry run.
 
 **A blocker you cannot fix** — `account_not_ready`: this Effect House account
 cannot publish yet (kids mode, terms not accepted, the latest terms, a ban).
@@ -178,6 +183,48 @@ the project changes that. For the terms (`account.code` `terms` or
 the Studio's Publish window themselves, then the dry run is run again. Never
 accept the terms for the user — no tool does, and do not reach for the
 service's routes to do it.
+
+**The AI loading block — a blocker no tool fixes** (`blockerCodes` holds
+`ai_loading_without_texture`, the answer's `code` is `blocked`; the blocker says
+the effect would freeze on phones and names "Art Maker Transition Controller").
+The effect still carries a hidden AI loading block with no AI texture to wait
+for. Most often an AI Image Texture was made and later removed: the block it
+added stayed behind. On TikTok such an effect opens the AI loading screen and
+never leaves it, so it cannot be submitted, and a phone preview
+(`effect_preview` builds the same package) would show the same loading screen. No
+tool in this plugin removes the block, and removing the texture, its objects or
+its resources does not touch it. Never edit the project's files by hand to
+remove it.
+
+Tell the user in plain words that the effect would stay stuck on TikTok's AI
+loading screen because of a hidden block, most often one left from an AI texture
+that was removed, then offer the two ways out and let them pick:
+
+- **Build the effect again in a new project** without an AI Image Texture. This
+  is the sure way. Say how much of the effect that is before you start.
+- **Delete the block in the Effect House desktop app.** The check judges the
+  package the plugin's engine builds from the project it holds open, so the
+  plugin must let go of the project first and load it again from disk after.
+  In this order:
+  1. Close it here: `engine_stop {project: <path>}` (it saves, then stops the
+     engine). If it answers that a Studio tab keeps the project, ask the user
+     whether to close that tab too; on a yes call it again with
+     `closeTabs: true`, on a no offer the new-project way. Go on only when it answers that
+     the project is closed or that no engine holds it; if it kept the engine for
+     any other reason, do what its answer says first. Do nothing more with this
+     project until step 4.
+  2. The user opens the project in the Effect House desktop app, deletes
+     "Art Maker Transition Controller" in the panel the blocker names, saves,
+     and quits the desktop app. If the desktop app says the project needs a
+     newer Effect House, the user updates the desktop app first, or take the
+     new-project way.
+  3. Wait until they say it is saved and the app is closed.
+  4. Open it again here: `studio_open {project: <path>}` starts an engine on the
+     project as saved on disk. Then run the dry run again. If `studio_open`
+     refuses because the project was saved by a newer Effect House, the
+     desktop app wrote a version this plugin cannot open until it is updated:
+     say so and offer the new-project way. If the dry run still refuses, offer the
+     new-project way.
 
 **Blockers you can fix, then re-run the dry run** — Effect House requires both an
 icon and a name (the two starred fields), so a missing one stops the dry run:
@@ -207,17 +254,32 @@ icon and a name (the two starred fields), so a missing one stops the dry run:
 
 - *over the size ceiling* → the real bound is per-account, so the upload may
   still go through; say so and let them decide.
+- *uses Pause, Resume, Stop or Reset Recording* → its logic controls recording,
+  so TikTok shows its AI loading screen for it; tell the user and have them try
+  every path on a phone first.
+- *AI loading screen … could not tell why* → TikTok will show its AI loading
+  screen for this effect and the check found no reason it knows; tell the user
+  and have them try it on a phone before submitting.
 
 **After a successful submit, how to say it.** The effect is **in review** —
 Effect House will look at it; it is **not published and not live** until
 approved (an update's live version keeps running meanwhile). Say that plainly,
 give the `effectId`, and give `pageUrl` as the link to follow its review (it
 reads the status through the plugin's own sign-in; it is the only link, and no
-Effect House address shows an effect). What these tools do
-not do: a demo video (the plugin cannot attach one), and Icon 2, the optional second icon,
-which the person sets in the Studio's Publish dialog; a submission carries it
-when it is there. Do not offer to fill those in, and never describe the effect
-as live. A trend, challenge or
+Effect House address shows an effect). Icon 2, the optional second icon, is set
+by the person in the Studio's Publish dialog; a submission carries it when it is
+there. Do not offer to fill it in, and never describe the effect as live.
+
+**Demo video (optional).** A submission carries the project's
+`Icon/demoVideo.mp4` (or `.mov`) whenever it is there; the check names it
+(`demoVideo`, `demoVideoSeconds`) and blocks one Effect House would refuse: MP4
+or MOV, at most 15 s, under 32 MB. To add one when the person asks, copy a clip
+there: an `eh.preview.record` clip carries the effect's own sound, and the one
+`effect_sound` renders has the bound song under it too (render 14 s or less).
+The person can also add, replace or remove
+it under Demo video in the Studio's Publish dialog. It stays with the project,
+so say it is attached, and remove the file if they do not want it next time.
+A trend, challenge or
 default sound travels with a submission: one that was missed goes in with the
 next version (`effectToUpdate`), since `effect_update` changes only the name,
 hint and category.

@@ -61,7 +61,7 @@ when an engine holds it, `open` (with `thisSession`).
 
 ## New project
 
-1. Ask for a name when the user gave none.
+1. No name given: pick a short, unused one from the effect; say it, don't ask.
 2. When the open project is unsaved (`isSaved` false or `isChanged` true), ask
    to save it first, as in step 2 of Open or switch.
 3. `eh.project.create()`, then
@@ -92,8 +92,8 @@ Never create a project with `studio_open`; creation is the kernel's.
   answers its `path` and size; give the path.
 - A demo clip: pick the footage with `preview_set_clip`, then
   `eh.preview.record({durationSeconds, file: <absolute .mp4 path in the project folder>})`
-  (at most 60 seconds) and give the path. The plugin cannot attach a demo
-  video to an effect; do not send the person to an Effect House portal for it.
+  (at most 60 s, with the effect's own sound; with a bound song: `effect_sound`, preview guide). To send one with a submission,
+  keep it as the project's `Icon/demoVideo.mp4`, at most 15 s (publish guide); never send them to a portal for it.
 
 ## Close the plugin
 

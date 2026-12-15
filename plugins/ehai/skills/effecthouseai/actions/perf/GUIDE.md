@@ -32,9 +32,13 @@ backend, and returns:
 When `unpredictable` lists features, the predictor has not been tested on them:
 say the numbers may be inaccurate and name those features.
 
-Report the grade and the numbers in the user's words. A **fail** or **at_risk**
-means the effect is too heavy for the target devices — the fix is to simplify:
-fewer entities, smaller/fewer textures, less post-processing. Re-run after
+Effect House's predictor sets the thresholds and the grades, and the result does
+not say which phones it models. A **pass** means the effect meets Effect House's
+threshold; it does not mean the effect will feel smooth. Report each number
+against its threshold in the user's words, and never call a pass smooth.
+
+A **fail** or **at_risk** grade is the cue to simplify: fewer entities,
+smaller/fewer textures, less post-processing. Re-run after
 trimming to confirm it moved to pass.
 
 Read-only: it uploads a build to the predictor, it does not change or submit the
